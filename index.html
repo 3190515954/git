@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>水果管理</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>🍎 水果管理</h1>
+      <p class="subtitle">一个无需后端的动态网站 · 数据保存在浏览器本地</p>
+    </header>
+
+    <!-- 添加 / 编辑表单 -->
+    <form id="fruit-form" class="card form-card" autocomplete="off">
+      <input type="hidden" id="editing-id" />
+      <div class="form-row">
+        <input type="text" id="fruit-name" placeholder="输入水果名称，如：草莓" required />
+        <select id="fruit-color" title="选择颜色标签">
+          <option value="red">红色</option>
+          <option value="orange">橙色</option>
+          <option value="yellow">黄色</option>
+          <option value="green">绿色</option>
+          <option value="purple">紫色</option>
+          <option value="brown">棕色</option>
+        </select>
+        <button type="submit" id="submit-btn" class="btn btn-primary">添加</button>
+        <button type="button" id="cancel-btn" class="btn btn-ghost" hidden>取消编辑</button>
+      </div>
+    </form>
+
+    <!-- 搜索 -->
+    <div class="toolbar">
+      <input type="search" id="search-input" class="search" placeholder="搜索水果…" />
+      <span id="count" class="count"></span>
+    </div>
+
+    <!-- 水果列表 -->
+    <ul id="fruit-list" class="fruit-list"></ul>
+
+    <!-- 空状态 -->
+    <div id="empty-state" class="empty-state" hidden>
+      <p>暂无水果，添加一个吧 🍌</p>
+    </div>
+
+    <footer class="footer">
+      <button id="reset-btn" class="btn btn-ghost btn-sm">恢复默认数据</button>
+      <button id="export-btn" class="btn btn-ghost btn-sm">导出数据</button>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
